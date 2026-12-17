@@ -1,0 +1,13 @@
+header > .seasonal {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 68px;
+  height: 46px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+@media print, (forced-colors: active) {
+  header > .seasonal { display: none; }
+}
