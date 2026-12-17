@@ -18,7 +18,25 @@ function date(s){return new Intl.DateTimeFormat(lang==='sv'?'sv-SE':'en-GB',{dat
 function today(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function render(){const t=strings[lang],route=location.hash.slice(1).split('/')[0]||'hem';document.documentElement.lang=lang;document.querySelector('meta[name="description"]').content=t.description.replace(/\n/g,' ');document.querySelector('.skip').textContent=t.skip;document.querySelector('#menu').textContent=t.menu;nav.setAttribute('aria-label',t.navigation);document.querySelector('.languages').setAttribute('aria-label',t.language);document.querySelector('#privacy').textContent=t.privacy;document.querySelector('#residents').textContent=t.residents;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));nav.replaceChildren();routes.forEach((r,i)=>{const a=el('a');a.href='#'+r;a.innerHTML=icon(i);a.append(el('span',t.nav[i]));if(r===route)a.setAttribute('aria-current','page');nav.append(a)});main.replaceChildren();document.title='Trissen — '+(t.nav[routes.indexOf(route)]||t.privacy);
 if(route==='hem')home(t);else if(route==='om-trissen')about();else if(route==='integritet')privacy(t);else if(route==='aktiviteter')events(t);else if(route==='bildgalleri')gallery(t);else if(route==='nyheter')news(t);else{location.hash='hem';return}document.querySelector('#close').textContent=t.close;document.querySelector('#prev').textContent='← '+t.prev;document.querySelector('#next').textContent=t.next+' →'}
-function home(t){let hero=el('section',undefined,'hero');if(data.site.hero)hero.style.backgroundImage=`url("${encodeURI(data.site.hero)}")`;else hero.append(el('div',t.pending,'notice'));hero.append(el('h1',t.welcome),el('div',undefined,'rule'));hero.append(el('p',t.intro));hero.insertAdjacentHTML('beforeend','<svg class="heart" viewBox="0 0 80 85" aria-hidden="true"><path d="M25 72C21 49 8 20 24 12 35 8 39 19 39 25 51 3 72 7 71 23 70 43 39 61 17 71"/></svg><svg class="wave" viewBox="0 0 1536 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V65Q220 -5 440 25T820 28Q1130 -30 1536 65V80Z"/></svg>');main.append(hero);const cards=el('section',undefined,'cards');cards.setAttribute('aria-label',lang==='sv'?'Utforska Trissen':'Explore Trissen');[1,2,3].forEach((i)=>{let card=el('article',undefined,'card'),round=el('div',undefined,'round-icon');round.innerHTML=icon(i);card.append(round,el('h2',t.nav[i]));let description=el('p',t.desc[i-1]);description.style.whiteSpace='pre-line';card.append(description);let link=el('a',t.buttons[i-1]+' →','pill');link.href='#'+routes[i];card.append(link);cards.append(card)});const leaves='<path d="M10 200Q65 105 60 10M28 165Q-4 132 13 108 42 123 28 165M43 132Q73 94 96 105 90 136 43 132M54 94Q22 67 35 41 64 55 54 94M59 61Q84 34 75 8 48 23 59 61M13 190Q45 156 72 168 59 196 13 190"/>';cards.insertAdjacentHTML('beforeend',`<svg class="leaf" viewBox="0 0 100 205" aria-hidden="true">${leaves}</svg><svg class="leaf right" viewBox="0 0 100 205" aria-hidden="true">${leaves}</svg>`);main.append(cards)}
+function home(t){let hero=el('section',undefined,'hero');if(data.site.hero)hero.style.backgroundImage=`url("${encodeURI(data.site.hero)}")`;else hero.append(el('div',t.pending,'notice'));hero.append(el('h1',t.welcome),el('div',undefined,'rule'));hero.append(el('p',t.intro));hero.insertAdjacentHTML('beforeend','<svg class="wave" viewBox="0 0 1536 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V65Q220 -5 440 25T820 28Q1130 -30 1536 65V80Z"/></svg>');main.append(hero);const cards=el('section',undefined,'cards');cards.setAttribute('aria-label',lang==='sv'?'Utforska Trissen':'Explore Trissen');
+ [1,2,3,4].forEach(i=>{
+  const link=el('a',undefined,'card');
+  link.href='#'+routes[i];
+  const round=el('span',undefined,'round-icon');
+  round.innerHTML=icon(i);
+  const title=el('h2',t.nav[i]);
+  title.id='shortcut-'+routes[i];
+  link.setAttribute('aria-labelledby',title.id);
+  link.append(round,title);
+  if(t.desc[i-1]){
+   const detail=el('span',t.desc[i-1],'card-description');
+   detail.id=title.id+'-description';
+   link.setAttribute('aria-describedby',detail.id);
+   link.append(detail);
+  }
+  cards.append(link);
+ });
+ const leaves='<path d="M10 200Q65 105 60 10M28 165Q-4 132 13 108 42 123 28 165M43 132Q73 94 96 105 90 136 43 132M54 94Q22 67 35 41 64 55 54 94M59 61Q84 34 75 8 48 23 59 61M13 190Q45 156 72 168 59 196 13 190"/>';cards.insertAdjacentHTML('beforeend',`<svg class="leaf" viewBox="0 0 100 205" aria-hidden="true">${leaves}</svg><svg class="leaf right" viewBox="0 0 100 205" aria-hidden="true">${leaves}</svg>`);main.append(cards)}
 function page(title,intro){let box=el('section',undefined,'page');box.append(el('h1',title));if(intro)box.append(el('p',intro,'intro'));main.append(box);return box}
 function about(){
  const content=data.about;
