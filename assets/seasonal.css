@@ -1,13 +1,65 @@
-header > .seasonal {
+.hero:has(> .seasonal) { isolation: isolate; }
+.hero > .seasonal {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 68px;
-  height: 46px;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
+  z-index: -1;
+}
+.seasonal svg { position: absolute; display: block; }
+.seasonal .corner {
+  width: clamp(150px, 23vw, 350px);
+  bottom: 3%;
+  left: 0;
+}
+.seasonal .right { left: auto; right: 0; transform: scaleX(-1); }
+.seasonal.easter {
+  background: linear-gradient(0deg,#e1f29366,transparent 35%);
+}
+.seasonal.halloween {
+  background: radial-gradient(ellipse 52% 66% at 50% 24%, #fff2d6e8 0%, #ffe1c1c9 38%, transparent 85%),
+              linear-gradient(#241538d9,#59335499 46%,#161332c9);
+}
+.seasonal .sky { left: 1%; top: 2%; width: min(22%,300px); }
+.seasonal.christmas {
+  background: linear-gradient(0deg,#e0f6ff97,transparent 45%), #cceeff35;
+}
+.seasonal .lights { width: min(25%,380px); max-height: 54px; top: 0; }
+.seasonal .snow { position: absolute; inset: 0; overflow: hidden; }
+.seasonal .flake {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  color: white;
+  font: var(--size)/1 Arial,sans-serif;
+  text-shadow: 0 1px 5px #43729480;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seasonal .flake {
+    top: -30px;
+    animation: seasonal-fall var(--speed) linear var(--delay) infinite;
+  }
+}
+@keyframes seasonal-fall {
+  0% { transform: translate(-8px,0); }
+  45% { transform: translate(15px,300px) rotate(65deg); }
+  100% { transform: translate(-6px,670px) rotate(135deg); }
+}
+@media (max-width: 950px) {
+  .seasonal .sky { top: auto; bottom: 29%; width: 21%; }
+  .seasonal .lights { width: 32%; }
+  .seasonal.halloween {
+    background: radial-gradient(ellipse 83% 48% at 50% 30%, #fff4e2eb 20%, #ffe6cdd9 55%, transparent 95%),
+                linear-gradient(#271335e6,#59335499 46%,#161332d9);
+  }
+}
+@media (max-width: 600px) {
+  .seasonal .corner { width: 40%; bottom: 9%; }
+  .seasonal .sky { width: min(26%,104px); bottom: 33%; }
+  .seasonal .lights { width: min(47%,188px); }
+  .seasonal .flake:nth-child(3n) { display: none; }
 }
 @media print, (forced-colors: active) {
-  header > .seasonal { display: none; }
+  .hero > .seasonal { display: none; }
 }
