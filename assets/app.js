@@ -60,7 +60,7 @@ function about(){
  }
  section.append(grid);
 }
-function article(item,event=false){let a=el('article',undefined,'entry');a.append(localized('h2',item,'title'));let meta=el('p',date(item.date)+(event&&item.time?' · '+item.time:'')+(event&&txt(item,'place')?' · '+txt(item,'place'):''),'meta');a.append(meta);if(event&&item.cancelled)a.append(el('p',strings[lang].cancel,'cancelled'));if(item.image)a.append(image(item.image,txt(item,'alt')));if(event)a.append(localized('p',item,'body'));else{const body=el('div',undefined,'news-body');body.lang=lang==='en'&&item.body_en?'en':'sv';const html=txt(item,'body_html');if(html)body.innerHTML=html;else body.textContent=txt(item,'body');a.append(body)}return a}
+function article(item,event=false){let a=el('article',undefined,'entry');a.append(localized('h2',item,'title'));let meta=el('p',date(item.date)+(event&&item.time?' · '+item.time:'')+(event&&txt(item,'place')?' · '+txt(item,'place'):''),'meta');a.append(meta);if(event&&item.cancelled)a.append(el('p',strings[lang].cancel,'cancelled'));if(item.image){const img=image(item.image,txt(item,'alt'));img.lang=lang==='en'&&item.alt_en?'en':'sv';a.append(img)};if(event)a.append(localized('p',item,'body'));else{const body=el('div',undefined,'news-body');body.lang=lang==='en'&&item.body_en?'en':'sv';const html=txt(item,'body_html');if(html)body.innerHTML=html;else body.textContent=txt(item,'body');a.append(body)}return a}
 function events(t){let box=page(t.nav[1]),up=data.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')),past=data.events.filter(e=>e.date<today()).sort((a,b)=>b.date.localeCompare(a.date));if(!up.length)box.append(el('p',t.empty[0],'empty'));up.forEach(e=>box.append(article(e,true)));if(past.length){let details=el('details');details.append(el('summary',t.past));past.forEach(e=>details.append(article(e,true)));box.append(details)}}
 function news(t){let box=page(t.nav[3]);if(!data.news.length)box.append(el('p',t.empty[2],'empty'));[...data.news].sort((a,b)=>b.date.localeCompare(a.date)).forEach(n=>box.append(article(n)))}
 function gallery(t){
@@ -78,12 +78,47 @@ function gallery(t){
   if(album.cover){let index=sorted.findIndex(p=>p.image===album.cover);if(index>0)sorted.unshift(sorted.splice(index,1)[0])}
   sorted.forEach((p,i)=>{
    let b=el('button',undefined,'photo');b.type='button';
-   b.append(image(p.image,txt(p,'alt'),true,true),localized('span',p,'alt'));
-   b.addEventListener('click',()=>{photos=sorted;photoIndex=i;lastFocus=b;document.querySelector('#viewer-title').textContent=txt(album,'title');updatePhoto();dialog.showModal()});grid.append(b)
+   b.setAttribute('aria-haspopup','dialog');
+   b.append(image(p.image,'',true,true),localized('span',p,'alt'));
+   b.addEventListener('click',()=>{photos=sorted;photoIndex=i;lastFocus=b;document.querySelector('#viewer-title').lang=lang==='en'&&album.title_en?'en':'sv';document.querySelector('#viewer-title').textContent=txt(album,'title');updatePhoto();dialog.showModal()});grid.append(b)
   });a.append(grid);box.append(a)
  })
 }
 function updatePhoto(){const p=photos[photoIndex],img=document.querySelector('#large');img.src=p.image;img.alt=txt(p,'alt');img.lang=lang==='en'&&p.alt_en?'en':'sv';document.querySelector('#caption').textContent=txt(p,'alt');document.querySelector('#counter').textContent=`${photoIndex+1} / ${photos.length}`;document.querySelector('#prev').disabled=photos.length<2;document.querySelector('#next').disabled=photos.length<2}
 function privacy(t){let box=page(t.privacyTitle),body=el('div',undefined,'privacy-text');body.append(el('p',t.privacyBody),el('p',t.photosBody),el('p',t.trackingBody));if(data.site.responsible)body.append(el('p',t.owner+': '+data.site.responsible));if(data.site.contact){let a=el('a',data.site.contact);a.href='mailto:'+data.site.contact;body.append(el('p',t.contact),a)}box.append(body)}
 document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>lastFocus?.focus());document.querySelector('#prev').onclick=()=>{photoIndex=(photoIndex+photos.length-1)%photos.length;updatePhoto()};document.querySelector('#next').onclick=()=>{photoIndex=(photoIndex+1)%photos.length;updatePhoto()};dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();document.querySelector('#prev').click()}if(e.key==='ArrowRight'){e.preventDefault();document.querySelector('#next').click()}});
-document.querySelector('#menu').onclick=()=>{let open=nav.classList.toggle('open');document.querySelector('#menu').setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false');document.querySelector('#menu').focus()}});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');document.querySelector('#menu').setAttribute('aria-expanded','false')}});document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('tryssen-language',lang)}catch{}render()});window.addEventListener('hashchange',()=>{render();main.focus();window.scrollTo(0,0)});render();
+const menu=document.querySelector('#menu');
+function setMenu(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&nav.classList.contains('open')){
+  setMenu(false);
+  menu.focus();
+ }
+});
+function dismissMenu(e){
+ if(!nav.contains(e.target)&&e.target!==menu)setMenu(false);
+}
+document.addEventListener('focusin',dismissMenu);
+document.addEventListener('click',dismissMenu);
+matchMedia('(max-width:62.5em)').addEventListener('change',()=>{
+ if(nav.contains(document.activeElement)&&menu.offsetWidth)menu.focus();
+ setMenu(false);
+});
+function focusContent(){
+ setMenu(false);
+ main.focus({preventScroll:true});
+ main.scrollIntoView();
+}
+document.querySelector('.skip').onclick=e=>{
+ e.preventDefault();
+ focusContent();
+};
+nav.addEventListener('click',e=>{
+ const link=e.target.closest('a');
+ if(link&&link.hash===(location.hash||'#hem')&&nav.classList.contains('open'))focusContent();
+});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('tryssen-language',lang)}catch{}render()});window.addEventListener('hashchange',()=>{if(dialog.open)dialog.close();setMenu(false);render();main.focus();window.scrollTo(0,0)});render();
