@@ -35,3 +35,5 @@
 .news-body a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .news-body ul,.news-body ol{padding-left:1.5em}
 .news-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{flex-wrap:wrap;row-gap:10px}
+footer #residents{flex-basis:100%;text-align:center;text-wrap:balance;line-height:1.4}
