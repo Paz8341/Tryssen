@@ -1,3 +1,14 @@
 {
-  "items": []
+  "items": [
+    {
+      "published": false,
+      "title": "Hyresgästföreningens årsmöte 2027",
+      "title_en": "Annual meeting of the Swedish Union of Tenants 2027",
+      "date": "2027-02-17",
+      "body": "Under årsmötet kommer vi att prata om vårt arbete, våra möten, vilka som ska ingå i styrelsen och möjligheten för fler grannar att engagera sig.\n\nVi bjuder på kaffe och lite fika. ☕\n\nDen officiella kallelsen skickas ut av Hyresgästföreningen.\n\n**Varmt välkomna!**",
+      "body_en": "During the annual meeting, we will discuss our work, our meetings, who will serve on the committee and opportunities for more neighbours to get involved.\n\nCoffee and light refreshments will be provided. ☕\n\nThe official invitation will be sent out by the Swedish Union of Tenants.\n\n**A warm welcome to everyone!**",
+      "image": "/media/4482d5e7e48eeb8372ae15e4.png",
+      "image_decorative": true
+    }
+  ]
 }
