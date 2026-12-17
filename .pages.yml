@@ -325,6 +325,171 @@
           "required": true
         }
       ]
+    },
+    {
+      "name": "about",
+      "label": "Om Trissen",
+      "type": "file",
+      "path": "content/about.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Sidtitel och meny (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "title_en",
+          "label": "Sidtitel och meny (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "heading",
+          "label": "Inledande rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "heading_en",
+          "label": "Inledande rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "intro",
+          "label": "Inledning (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "intro_en",
+          "label": "Inledning (EN)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "who",
+          "label": "Vilka är vi? – rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "who_en",
+          "label": "Vilka är vi? – rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "who_text",
+          "label": "Vilka är vi? – text (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "who_text_en",
+          "label": "Vilka är vi? – text (EN)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "why",
+          "label": "Varför finns vi? – rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "why_en",
+          "label": "Varför finns vi? – rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "why_text",
+          "label": "Varför finns vi? – text (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "why_text_en",
+          "label": "Varför finns vi? – text (EN)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "residents",
+          "label": "För vem? – rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "residents_en",
+          "label": "För vem? – rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "residents_text",
+          "label": "För vem? – text (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "residents_text_en",
+          "label": "För vem? – text (EN)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resources",
+          "label": "Våra resurser – rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resources_en",
+          "label": "Våra resurser – rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "resources_text",
+          "label": "Våra resurser – text (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resources_text_en",
+          "label": "Våra resurser – text (EN)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "work",
+          "label": "Så arbetar vi – rubrik (SV)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "work_en",
+          "label": "Så arbetar vi – rubrik (EN)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "work_text",
+          "label": "Så arbetar vi – text (SV)",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "work_text_en",
+          "label": "Så arbetar vi – text (EN)",
+          "type": "text",
+          "required": true
+        }
+      ]
     }
   ]
 }

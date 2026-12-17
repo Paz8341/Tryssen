@@ -20,6 +20,7 @@ def build(root=ROOT, optimize=False, strict=False):
  root=Path(root); out=root/'dist'; shutil.rmtree(out,ignore_errors=True);out.mkdir()
  shutil.copy(root/'index.html',out/'index.html');shutil.copytree(root/'assets',out/'assets',ignore=shutil.ignore_patterns('content.js'))
  payload={'site':display_names(json.loads((root/'content/site.json').read_text())),'thumbnails':{}}
+ payload['about']=json.loads((root/'content/about.json').read_text())
  descriptions_path=root/'scripts/image-descriptions.json'
  image_descriptions=json.loads(descriptions_path.read_text()) if descriptions_path.is_file() else {}
  if strict:
